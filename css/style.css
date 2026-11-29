@@ -90,7 +90,7 @@ h1, h2, .section-title, .page-head h1 { font-family: var(--display); font-weight
 /* ---------- верхняя строка и шапка ---------- */
 .topbar { background: var(--graphite); color: #c9ced2; font-size: 14px; }
 .topbar-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 28px; flex-wrap: wrap; }
-.topbar a { color: #fff; }
+.topbar a { color: #fff; white-space: nowrap; }
 .topbar b { font-weight: inherit; }
 
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(8px); }
