@@ -215,7 +215,7 @@ h1, h2, .section-title, .page-head h1 { font-family: var(--display); font-weight
 .page-head { background: var(--snow); border-bottom: 1px solid var(--line); padding: 44px 0 40px; }
 .crumbs { font-size: 15px; color: var(--steel); margin-bottom: 14px; }
 .crumbs a { color: var(--steel); }
-.page-head h1 { font-size: clamp(28px, 3.8vw, 48px); line-height: 1.1; max-width: 22ch; }
+.page-head h1 { font-size: clamp(28px, 3.8vw, 48px); line-height: 1.1; max-width: 22ch; overflow-wrap: anywhere; }
 
 .content { padding: 56px 0 96px; }
 .content .lead { font-size: 20px; line-height: 1.55; color: #3d454b; max-width: 62ch; }
@@ -321,7 +321,7 @@ body.no-scroll { overflow: hidden; }
     background-position: 78% 50%;
   }
   .hero-in { padding-top: 56px; padding-bottom: 64px; }
-  .hero h1 { font-size: 27px; }
+  .hero h1 { font-size: clamp(23px, 7.4vw, 30px); }
   .hero-actions { width: 100%; }
   .hero-actions .btn-outline { padding-left: 10px; padding-right: 10px; }
   .hero-facts { gap: 28px; margin-top: 32px; }
@@ -344,6 +344,7 @@ body.no-scroll { overflow: hidden; }
   .cta { grid-template-columns: 1fr; padding: 32px 22px; gap: 24px; }
   .cta-actions { min-width: 0; }
   .page-head { padding: 28px 0 26px; }
+  .page-head h1 { font-size: clamp(21px, 6.8vw, 28px); }
   .content { padding: 36px 0 64px; }
   .content .lead { font-size: 18px; }
   .works { grid-template-columns: 1fr; }
