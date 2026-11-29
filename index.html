@@ -2,12 +2,27 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>АМК «Недра» — инженерные изыскания в Благовещенске и Амурской области</title>
   <meta name="description" content="ООО «Амурская компания «Недра» — комплекс инженерных изысканий для строительства и проектирования: геологические, геодезические, экологические, гидрометеорологические и геотехнические изыскания. Более 15 лет опыта.">
-  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="canonical" href="https://amk-nedra.ru/">
+  <meta name="theme-color" content="#23282c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="АМК «Недра»">
+  <meta property="og:url" content="https://amk-nedra.ru/">
+  <meta property="og:title" content="АМК «Недра» — инженерные изыскания в Благовещенске и Амурской области">
+  <meta property="og:description" content="ООО «Амурская компания «Недра» — комплекс инженерных изысканий для строительства и проектирования: геологические, геодезические, экологические, гидрометеорологические и геотехнические изыскания. Более 15 лет опыта.">
+  <meta property="og:image" content="https://amk-nedra.ru/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -45,16 +60,22 @@
 
 <section class="hero">
   <div class="container hero-in">
-    <span class="hero-kicker">Амурская область • Благовещенск</span>
-    <h1>Комплекс инженерных изысканий для строительства и&nbsp;проектирования</h1>
-    <p>ООО «Амурская компания «Недра» выполняет геологические, геодезические, экологические, гидрометеорологические и геотехнические изыскания в Благовещенске и по всей Амурской области.</p>
-    <div class="hero-actions">
-      <a class="btn btn-outline" href="tel:+79638188855">Позвонить: 8 963 818-88-55</a>
-      <a class="btn btn-red" href="mailto:amurproekt@mail.ru">Отправить техническое задание на расчёт</a>
+    <div class="hero-text">
+      <p class="hero-place">Благовещенск и вся Амурская область</p>
+      <h1>Комплекс инженерных изысканий для строительства и&nbsp;проектирования</h1>
+      <p class="hero-lead">ООО «Амурская компания «Недра» выполняет геологические, геодезические, экологические, гидрометеорологические и геотехнические изыскания в Благовещенске и по всей Амурской области.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="mailto:amurproekt@mail.ru">Отправить техническое задание на расчёт</a>
+        <a class="btn btn-outline" href="tel:+79638188855">Позвонить: 8 963 818-88-55</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>15+</b><span>лет на рынке изысканий</span></div>
+        <div class="fact"><b>5</b><span>видов инженерных изысканий</span></div>
+      </div>
     </div>
-    <div class="hero-facts">
-      <div class="fact"><b>15+</b><span>лет на рынке изысканий</span></div>
-      <div class="fact"><b>5</b><span>видов инженерных изысканий</span></div>
+    <div class="hero-photos">
+      <figure class="photo-winter"><img width="900" height="1600" src="img/photo/photo-1.jpg" alt="Буровая установка АМК «Недра» на объекте зимой" width="900" height="1600"><figcaption>Зима</figcaption></figure>
+      <figure class="photo-summer"><img width="900" height="1600" src="img/photo/photo-4.jpg" alt="Буровая установка АМК «Недра» на объекте летом" width="900" height="1600"><figcaption>Лето</figcaption></figure>
     </div>
   </div>
 </section>
@@ -69,37 +90,37 @@
         <span class="icon-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span>
         <h3>Инженерно-геологические изыскания</h3>
         <p>Геологические исследования для проектирования, строительства, реконструкции и обследования зданий и сооружений.</p>
-        <a class="more" href="services/geologiya.html">Подробнее →</a>
+        <a class="more" href="services/geologiya.html">Подробнее</a>
       </article>
       <article class="card">
         <span class="icon-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-9 0-14 4-14 11 0 2 .6 3.7 1.6 5C9 15 13 12 17 10c-3 3-6.5 6.5-7.4 10 .8.3 1.8.5 2.9.5 7 0 7.5-9 7.5-16.5Z"/></svg></span>
         <h3>Инженерно-экологические изыскания</h3>
         <p>Оценка состояния окружающей среды и прогноз её изменений для безопасной реализации строительных проектов.</p>
-        <a class="more" href="services/ekologiya.html">Подробнее →</a>
+        <a class="more" href="services/ekologiya.html">Подробнее</a>
       </article>
       <article class="card">
         <span class="icon-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M12 10v3M12 13 6 21M12 13l6 8M12 13v8"/></svg></span>
         <h3>Инженерно-геодезические изыскания</h3>
         <p>Топографические планы масштабов 1:5000–1:200, трассирование линейных объектов, разбивочные работы.</p>
-        <a class="more" href="services/geodeziya.html">Подробнее →</a>
+        <a class="more" href="services/geodeziya.html">Подробнее</a>
       </article>
       <article class="card">
         <span class="icon-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6 16h11Z"/><path d="M8 19v2M12 18v3M16 19v2"/></svg></span>
         <h3>Инженерно-гидрометеорологические изыскания</h3>
         <p>Изучение режима водных объектов, опасных гидрометеорологических процессов, русловых процессов и берегов.</p>
-        <a class="more" href="services/gidrometeorologiya.html">Подробнее →</a>
+        <a class="more" href="services/gidrometeorologiya.html">Подробнее</a>
       </article>
       <article class="card">
         <span class="icon-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M9 5l3 3 3-3"/><rect x="8" y="8" width="8" height="6" rx="1"/><path d="M12 14v5M8 22h8"/></svg></span>
         <h3>Инженерно-геотехнические изыскания</h3>
         <p>Проходка горных выработок, полевые испытания грунтов, статическое, динамическое и буровое зондирование.</p>
-        <a class="more" href="services/geotehnika.html">Подробнее →</a>
+        <a class="more" href="services/geotehnika.html">Подробнее</a>
       </article>
       <article class="card">
         <span class="icon-badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg></span>
         <h3>Расчёт стоимости по техническому заданию</h3>
         <p>Цена и сроки определяются исходя из сложности объекта и объёма работ. Отправьте техническое задание — ответим с предварительным расчётом.</p>
-        <a class="more" href="mailto:amurproekt@mail.ru">Отправить техническое задание →</a>
+        <a class="more" href="mailto:amurproekt@mail.ru">Отправить техническое задание</a>
       </article>
     </div>
   </div>
@@ -140,11 +161,11 @@
     <p class="section-sub">Буровые работы на объектах Амурской области в любое время года.</p>
     <br>
     <div class="gallery">
-      <figure><img src="img/photo/photo-1.jpg" alt="Буровая установка АМК Недра на объекте, лето" loading="lazy"></figure>
-      <figure><img src="img/photo/photo-2.jpg" alt="Буровая установка на выезде, лесной участок" loading="lazy"></figure>
-      <figure><img src="img/photo/photo-3.jpg" alt="Бурение в зимний период на площадке" loading="lazy"></figure>
-      <figure><img src="img/photo/photo-4.jpg" alt="Буровая установка АМК Недра зимой" loading="lazy"></figure>
-      <figure><img src="img/photo/photo-5.jpg" alt="Работы бурового звена АМК Недра" loading="lazy"></figure>
+      <figure><img width="900" height="1600" src="img/photo/photo-1.jpg" alt="Буровая установка АМК Недра на объекте, лето" loading="lazy"></figure>
+      <figure><img width="900" height="1600" src="img/photo/photo-2.jpg" alt="Буровая установка на выезде, лесной участок" loading="lazy"></figure>
+      <figure><img width="900" height="1600" src="img/photo/photo-3.jpg" alt="Бурение в зимний период на площадке" loading="lazy"></figure>
+      <figure><img width="900" height="1600" src="img/photo/photo-4.jpg" alt="Буровая установка АМК Недра зимой" loading="lazy"></figure>
+      <figure><img width="900" height="1600" src="img/photo/photo-5.jpg" alt="Работы бурового звена АМК Недра" loading="lazy"></figure>
     </div>
   </div>
 </section>

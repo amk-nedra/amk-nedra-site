@@ -2,12 +2,27 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>О компании — ООО «Амурская компания «Недра», Благовещенск</title>
   <meta name="description" content="ООО «Амурская компания «Недра»: профессиональный подход и ответственность на протяжении более 15 лет. Инженерные изыскания для строительства и проектирования в Амурской области. Реквизиты организации.">
-  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="canonical" href="https://amk-nedra.ru/company.html">
+  <meta name="theme-color" content="#23282c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="АМК «Недра»">
+  <meta property="og:url" content="https://amk-nedra.ru/company.html">
+  <meta property="og:title" content="О компании — ООО «Амурская компания «Недра», Благовещенск">
+  <meta property="og:description" content="ООО «Амурская компания «Недра»: профессиональный подход и ответственность на протяжении более 15 лет. Инженерные изыскания для строительства и проектирования в Амурской области. Реквизиты организации.">
+  <meta property="og:image" content="https://amk-nedra.ru/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -63,8 +78,8 @@
           <li>Работаем с организациями и частными заказчиками по всей Амурской области</li>
         </ul>
 
-        <h2 class="section-title" style="font-size:24px;margin-top:40px;">Наши преимущества</h2>
-        <div class="adv" style="grid-template-columns:1fr;">
+        <h2 class="section-title sub-title">Наши преимущества</h2>
+        <div class="adv adv-stack">
           <div class="adv-item"><b>Соответствие нормативам</b><p>Изыскания выполняются строго в соответствии с нормативными документами.</p></div>
           <div class="adv-item"><b>Ответственность за результат</b><p>Отвечаем за результаты геологических и других изыскательских работ, сопровождаем выданные материалы в период срока их действия.</p></div>
           <div class="adv-item"><b>Гибкие условия сотрудничества</b><p>Различные условия и оптимальные варианты для каждого заказчика.</p></div>
@@ -78,14 +93,14 @@
           <div class="number"><b>5</b><span>видов инженерных изысканий</span></div>
         </div>
 
-        <div class="contact-card" style="margin-top:22px;">
+        <div class="contact-card region-card">
           <b>Регион работ</b>
-          <p style="color:var(--gray);font-size:15px;">г. Благовещенск<br>и Амурская область</p>
+          <p class="muted">г. Благовещенск<br>и Амурская область</p>
         </div>
       </aside>
     </div>
 
-    <h2 class="section-title" style="margin-top:56px;">Карточка организации</h2>
+    <h2 class="section-title gap-top">Карточка организации</h2>
     <table class="requisites">
       <tr><th>Полное наименование</th><td>Общество с ограниченной ответственностью «Амурская компания «Недра»</td></tr>
       <tr><th>Юридический адрес</th><td>675000, Амурская область, г. Благовещенск, ул. Красноармейская, 227/3</td></tr>
@@ -96,7 +111,7 @@
       <tr><th>E-mail</th><td>amurproekt@mail.ru</td></tr>
     </table>
 
-    <div class="cta" style="margin-top:48px;">
+    <div class="cta cta-gap">
       <div>
         <h2>Готовы обсудить ваш объект?</h2>
         <p>Отправьте техническое задание — оперативно ответим и уточним предварительную стоимость услуг.</p>
