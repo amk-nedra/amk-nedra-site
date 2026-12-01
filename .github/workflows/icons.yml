@@ -1,0 +1,115 @@
+name: Centered favicon
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Update
+        run: |
+          set -euo pipefail
+          if grep -q 'favicon.ico?v=2' index.html; then echo "already applied"; exit 0; fi
+          pip install --quiet pillow==11.3.0
+          cat > "$RUNNER_TEMP/make_icons.py" <<'AMK_EOF_PY'
+          """Значок сайта: целая звезда из логотипа, симметричная, по центру.
+          Запуск из корня репозитория: python3 make_icons.py
+          """
+          import pathlib
+          from PIL import Image
+
+          ROOT = pathlib.Path('.')
+          logo = Image.open(ROOT / 'img/logo.png').convert('RGBA')
+          W, H = logo.size
+          px = logo.load()
+
+
+          def ink(x, y):
+              r, g, b, a = px[x, y]
+              return a > 128 and r > 150 and g < 140 and b < 100
+
+
+          # ось вертикального луча: столбец с наибольшим числом закрашенных точек в левой части логотипа
+          cols = [(sum(ink(x, y) for y in range(H)), x) for x in range(int(W * 0.4))]
+          best = max(cols)[0]
+          cx = round(sum(x for c, x in cols if c >= best - 1) / len([1 for c, x in cols if c >= best - 1]))
+          # ось горизонтального луча: строки, где закраска начинается левее всего
+          lefts = []
+          for y in range(H):
+              xs = [x for x in range(cx) if ink(x, y)]
+              if xs:
+                  lefts.append((xs[0], y))
+          minx = min(l for l, _ in lefts)
+          rows = [y for l, y in lefts if l <= minx + 1]
+          cy = round(sum(rows) / len(rows))
+          top = min(y for y in range(H) if ink(cx, y))
+          reach = max(cx - minx, cy - top)          # длина луча от центра
+          print('center', cx, cy, 'reach', reach)
+
+          # левая верхняя четверть звезды, отражённая во все стороны
+          q = logo.crop((cx - reach, cy - reach, cx + 1, cy + 1))
+          size = 2 * reach + 1
+          star = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+          star.paste(q, (0, 0))
+          star.paste(q.transpose(Image.FLIP_LEFT_RIGHT), (reach, 0))
+          star.paste(q.transpose(Image.FLIP_TOP_BOTTOM), (0, reach))
+          star.paste(q.transpose(Image.ROTATE_180), (reach, reach))
+          # убрать белую подложку логотипа, оставить только звезду
+          data = [(r, g, b, a if (a > 0 and not (r > 230 and g > 230 and b > 230)) else 0) for r, g, b, a in star.getdata()]
+          star.putdata(data)
+          # центральная белая искра: вернуть белым поверх
+          spark = logo.crop((cx - reach, cy - reach, cx + reach + 1, cy + reach + 1))
+
+          pad = int(size * 0.06)
+          canvas = Image.new('RGBA', (size + 2 * pad, size + 2 * pad), (0, 0, 0, 0))
+          canvas.alpha_composite(star, (pad, pad))
+          # белая искра в центре звезды
+          sp = spark.load()
+          cv = canvas.load()
+          for y in range(size):
+              for x in range(size):
+                  r, g, b, a = sp[x, y]
+                  if a > 128 and r > 230 and g > 230 and b > 230 and abs(x - reach) < reach * 0.25 and abs(y - reach) < reach * 0.25:
+                      cv[x + pad, y + pad] = (255, 255, 255, 255)
+
+          icons = [canvas.resize((s, s), Image.LANCZOS) for s in (48, 32, 16)]
+          icons[0].save(ROOT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=icons[1:])
+
+          touch = Image.new('RGBA', canvas.size, (255, 255, 255, 255))
+          touch.alpha_composite(canvas)
+          big = int(canvas.width * 1.18)
+          t2 = Image.new('RGBA', (big, big), (255, 255, 255, 255))
+          t2.alpha_composite(touch, ((big - canvas.width) // 2, (big - canvas.height) // 2))
+          t2.resize((180, 180), Image.LANCZOS).convert('RGB').save(ROOT / 'img/apple-touch-icon.png', optimize=True)
+          canvas.resize((256, 256), Image.LANCZOS).save('/tmp/icon_preview.png')
+          print('ok')
+
+          # новая версия значка, чтобы браузеры не показывали старый из кэша
+          n = 0
+          for p in sorted(ROOT.rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8')
+              o = t
+              t = t.replace('favicon.ico" sizes="any">', 'favicon.ico?v=2" sizes="any">')
+              t = t.replace('apple-touch-icon.png">', 'apple-touch-icon.png?v=2">')
+              if t != o:
+                  n += 1
+                  p.write_text(t, encoding='utf-8')
+          assert n == 9, n
+          print('links updated', n)
+          AMK_EOF_PY
+          python3 "$RUNNER_TEMP/make_icons.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!.github'
+          git commit -m "Значок сайта: целая звезда по центру вместо обрезанной"
+          git push
