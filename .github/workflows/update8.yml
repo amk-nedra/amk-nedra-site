@@ -1,0 +1,38 @@
+name: Remove hero place
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update
+        run: |
+          set -euo pipefail
+          if ! grep -q 'hero-place' index.html; then echo "already applied"; exit 0; fi
+          cat > "$RUNNER_TEMP/update8.py" <<'AMK_EOF_PY'
+          """Убрать строку «Благовещенск и вся Амурская область» с первого экрана."""
+          import pathlib
+          idx = pathlib.Path('index.html')
+          t = idx.read_text(encoding='utf-8')
+          old = '      <p class="hero-place">Благовещенск и вся Амурская область</p>\n'
+          assert t.count(old) == 1
+          idx.write_text(t.replace(old, ''), encoding='utf-8')
+          css = pathlib.Path('css/style.css')
+          c = css.read_text(encoding='utf-8')
+          old = '.hero-place { color: rgba(255, 255, 255, .78); font-size: 16px; font-weight: 550; margin-bottom: 18px; }\n'
+          assert c.count(old) == 1
+          css.write_text(c.replace(old, ''), encoding='utf-8')
+          print('ok')
+          AMK_EOF_PY
+          python3 "$RUNNER_TEMP/update8.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!.github'
+          git commit -m "Первый экран: убрана строка «Благовещенск и вся Амурская область»"
+          git push
