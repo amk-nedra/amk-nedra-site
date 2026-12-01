@@ -136,7 +136,6 @@ h1, h2, .section-title, .page-head h1 { font-family: var(--display); font-weight
 }
 .hero-in { padding-top: 120px; padding-bottom: 128px; }
 .hero-text { max-width: 700px; }
-.hero-place { color: rgba(255, 255, 255, .78); font-size: 16px; font-weight: 550; margin-bottom: 18px; }
 .hero h1 { color: #fff; font-size: clamp(32px, 4.1vw, 56px); line-height: 1.08; margin-bottom: 24px; max-width: 17ch; overflow-wrap: anywhere; }
 .hero-lead { font-size: clamp(17px, 1.5vw, 19px); color: rgba(255, 255, 255, .88); max-width: 54ch; }
 .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: fit-content; max-width: 100%; margin-top: 36px; }
